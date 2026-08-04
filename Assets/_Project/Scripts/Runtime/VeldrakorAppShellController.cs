@@ -3,6 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Veldrakor.Runtime.GameData;
+using Veldrakor.Runtime.Localization;
 
 namespace Veldrakor.Runtime
 {
@@ -12,13 +13,6 @@ namespace Veldrakor.Runtime
         [SerializeField] private Text titleText;
         [SerializeField] private Text bodyText;
         [SerializeField] private List<Button> modeButtons = new();
-
-        private static readonly Dictionary<AppShellMode, string> BodyByMode = new()
-        {
-            { AppShellMode.Character, BuildCharacterSummary() },
-            { AppShellMode.Zone, BuildZoneSummary() },
-            { AppShellMode.Combat, BuildCombatSummary() }
-        };
 
         public VeldrakorAppShellState State => state;
 
@@ -76,14 +70,19 @@ namespace Veldrakor.Runtime
 
         public void Render(AppShellMode mode)
         {
+            Render(mode, VeldrakorLocalization.DefaultLanguage);
+        }
+
+        public void Render(AppShellMode mode, VeldrakorLanguage language)
+        {
             if (titleText != null)
             {
-                titleText.text = $"Veldrakor - {mode}";
+                titleText.text = VeldrakorLocalization.Text(GetTitleKey(mode), language);
             }
 
             if (bodyText != null)
             {
-                bodyText.text = BodyByMode[mode];
+                bodyText.text = BuildBody(mode, language);
             }
 
             for (var index = 0; index < modeButtons.Count; index++)
@@ -97,22 +96,45 @@ namespace Veldrakor.Runtime
             }
         }
 
-        private static string BuildCharacterSummary()
+        private static string BuildBody(AppShellMode mode, VeldrakorLanguage language)
         {
-            var classes = string.Join(", ", VeldrakorGameData.Classes.Select(definition => $"{definition.DisplayName} ({definition.Role})"));
-            return $"Starter classes: {classes}.";
+            return mode switch
+            {
+                AppShellMode.Character => BuildCharacterSummary(language),
+                AppShellMode.Zone => BuildZoneSummary(language),
+                AppShellMode.Combat => BuildCombatSummary(language),
+                _ => string.Empty
+            };
         }
 
-        private static string BuildZoneSummary()
+        private static string GetTitleKey(AppShellMode mode)
+        {
+            return mode switch
+            {
+                AppShellMode.Character => "app.title.character",
+                AppShellMode.Zone => "app.title.zone",
+                AppShellMode.Combat => "app.title.combat",
+                _ => "app.title.character"
+            };
+        }
+
+        private static string BuildCharacterSummary(VeldrakorLanguage language)
+        {
+            var classes = string.Join(", ", VeldrakorGameData.Classes.Select(definition =>
+                $"{VeldrakorLocalization.Text(definition.NameKey, language)} ({VeldrakorLocalization.Text(definition.RoleKey, language)})"));
+            return $"{VeldrakorLocalization.Text("app.character.prefix", language)}: {classes}.";
+        }
+
+        private static string BuildZoneSummary(VeldrakorLanguage language)
         {
             var zone = VeldrakorGameData.StarterZone;
-            return $"{zone.DisplayName}, level {zone.RecommendedLevel}: {zone.Summary}";
+            return $"{VeldrakorLocalization.Text(zone.NameKey, language)}, {VeldrakorLocalization.Text("app.zone.level", language)} {zone.RecommendedLevel}: {VeldrakorLocalization.Text(zone.SummaryKey, language)}";
         }
 
-        private static string BuildCombatSummary()
+        private static string BuildCombatSummary(VeldrakorLanguage language)
         {
             var encounter = VeldrakorGameData.StarterEncounter;
-            return $"{encounter.DisplayName}: {encounter.EnemyName}, level {encounter.EnemyLevel}. {encounter.Summary}";
+            return $"{VeldrakorLocalization.Text(encounter.NameKey, language)}: {VeldrakorLocalization.Text(encounter.EnemyNameKey, language)}, {VeldrakorLocalization.Text("app.zone.level", language)} {encounter.EnemyLevel}. {VeldrakorLocalization.Text(encounter.SummaryKey, language)}";
         }
     }
 }

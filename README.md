@@ -105,6 +105,7 @@ Assets/_Project/Scripts/Editor/VeldrakorAppShellSceneBuilder.cs
 ## Game Data v1
 
 The Unity port starts with a small runtime data layer. This is intentionally plain C# data, not a full content pipeline.
+Stable game data stores ids, numbers and localization keys. Player-facing text goes through the runtime localization registry.
 
 Runtime data files:
 
@@ -118,12 +119,32 @@ Assets/_Project/Scripts/Runtime/GameData/VeldrakorGameData.cs
 Included starter content:
 
 ```text
-Classes: Warrior, Mage, Rogue
-Zone: Ashen Woods
-Encounter: First Hunt / Ashen Wolf
+Classes: warrior, mage, rogue
+Zone: ashen-woods
+Encounter: ashen-wolf
 ```
 
 This layer exists so the App Shell can display real project entities before combat, inventory, save/load or imported React data are ported.
+
+## Localization v1
+
+The default language is Russian. English is included from the start so new UI and data must avoid hardcoded player-facing text.
+
+Runtime localization files:
+
+```text
+Assets/_Project/Scripts/Runtime/Localization/VeldrakorLanguage.cs
+Assets/_Project/Scripts/Runtime/Localization/VeldrakorLocalization.cs
+```
+
+Supported languages:
+
+```text
+ru - default
+en
+```
+
+For this early stage, localization is a small in-code registry. Do not add Unity Localization package until there is a real authoring or import need.
 
 Rebuild the shell scene from Unity:
 

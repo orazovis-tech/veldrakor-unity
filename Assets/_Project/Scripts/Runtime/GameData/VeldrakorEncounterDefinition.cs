@@ -2,20 +2,19 @@ namespace Veldrakor.Runtime.GameData
 {
     public readonly struct VeldrakorEncounterDefinition
     {
-        public VeldrakorEncounterDefinition(string id, string displayName, string enemyName, int enemyLevel, string summary)
+        public VeldrakorEncounterDefinition(string id, string nameKey, string enemyNameKey, int enemyLevel, string summaryKey)
         {
             Id = id;
-            DisplayName = displayName;
-            EnemyName = enemyName;
+            NameKey = nameKey;
+            EnemyNameKey = enemyNameKey;
             EnemyLevel = enemyLevel;
-            Summary = summary;
+            SummaryKey = summaryKey;
         }
 
         public string Id { get; }
-        public string DisplayName { get; }
-        public string EnemyName { get; }
+        public string NameKey { get; }
+        public string EnemyNameKey { get; }
         public int EnemyLevel { get; }
-        public string Summary { get; }
+        public string SummaryKey { get; }
     }
 }
-

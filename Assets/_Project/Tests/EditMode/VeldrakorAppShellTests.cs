@@ -2,6 +2,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 using Veldrakor.Runtime;
+using Veldrakor.Runtime.Localization;
 
 namespace Veldrakor.Tests.EditMode
 {
@@ -32,6 +33,11 @@ namespace Veldrakor.Tests.EditMode
 
             controller.Configure(state, title, body, new[] { button });
             controller.SetMode(AppShellMode.Combat);
+
+            Assert.That(title.text, Does.Contain("Бой"));
+            Assert.That(body.text, Does.Contain("Пепельный волк"));
+
+            controller.Render(AppShellMode.Combat, VeldrakorLanguage.En);
 
             Assert.That(title.text, Does.Contain("Combat"));
             Assert.That(body.text, Does.Contain("Ashen Wolf"));
