@@ -1,0 +1,207 @@
+# Veldrakor Unity
+
+Unity port workspace for Veldrakor.
+
+This repository is intentionally separate from `orazovis-tech/veldrakor`, which remains the React + TypeScript + Vite prototype and product/design source of truth.
+
+## Repository Scheme
+
+Recommended layout:
+
+```text
+orazovis-tech/veldrakor
+  Existing React/Vite prototype, game design docs, product decisions.
+
+orazovis-tech/veldrakor-unity
+  Unity project and Unity-specific build/test automation.
+
+orazovis-tech/veldrakor-unity/Tools/UnityMcp
+  Project-scoped MCP server for controlled Unity Editor commands.
+```
+
+Do not create `orazovis-tech/veldrakor-unity-mcp` yet. Split MCP into its own repository only if it becomes a reusable Unity MCP toolkit for multiple projects.
+
+## Migration Boundary
+
+Do not copy the existing React/Vite app into this Unity project root.
+
+Allowed to migrate intentionally:
+
+- game terminology;
+- class, zone, item, skill and quest definitions;
+- combat formulas after review;
+- accepted product decisions from `docs/decisions`;
+- stable design docs from the React prototype.
+
+Not migrated automatically:
+
+- React UI components;
+- Vite, npm and browser build setup;
+- `localStorage` save model as a final Unity persistence design;
+- current `src/` folder structure one-to-one.
+
+## Requirements
+
+- Unity `6000.3.18f1` recommended.
+- Node.js `20+` for `Tools/UnityMcp`.
+- Android Build Support in Unity Hub for Android builds.
+
+If Unity is installed elsewhere, set:
+
+```powershell
+$env:UNITY_EDITOR_PATH="C:\Program Files\Unity\Hub\Editor\6000.3.18f1\Editor\Unity.exe"
+```
+
+## Unity Project
+
+Open this folder in Unity Hub:
+
+```text
+veldrakor-unity
+```
+
+Main scene:
+
+```text
+Assets/_Project/Scenes/Main.unity
+```
+
+Editor menu:
+
+```text
+Veldrakor/Open Main Scene
+Veldrakor/Enter Play Mode
+Veldrakor/Capture Game View
+Veldrakor/Build Android Development
+```
+
+## CLI Equivalents
+
+All MCP actions have Unity Editor or CLI equivalents. MCP is only a convenience layer.
+
+Set a local variable first:
+
+```powershell
+$Unity="C:\Program Files\Unity\Hub\Editor\6000.3.18f1\Editor\Unity.exe"
+```
+
+Open scene:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorProjectTools.OpenSceneFromCli -veldrakorScene Assets/_Project/Scenes/Main.unity -logFile Logs/open-scene.log
+```
+
+Get scene hierarchy:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorProjectTools.GetSceneHierarchy -veldrakorOutput Tools/UnityMcp/out/scene-hierarchy.json -logFile Logs/scene-hierarchy.log
+```
+
+Get console errors:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorProjectTools.GetConsoleErrors -veldrakorOutput Tools/UnityMcp/out/console-errors.json -logFile Logs/console-errors.log
+```
+
+Enter Play Mode:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorProjectTools.EnterPlayModeFromCli -veldrakorOutput Tools/UnityMcp/out/play-mode.json -logFile Logs/play-mode.log
+```
+
+Run EditMode tests:
+
+```powershell
+& $Unity -batchmode -projectPath . -runTests -testPlatform editmode -testResults Tools/UnityMcp/out/editmode-test-results.xml -logFile Logs/editmode-tests.log
+```
+
+Capture game view:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorProjectTools.CaptureGameViewFromCli -veldrakorOutput Tools/UnityMcp/out/game-view.png -logFile Logs/capture-game-view.log
+```
+
+Build Android:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorProjectTools.BuildAndroidFromCli -veldrakorBuildOutput Builds/Android/Veldrakor.apk -veldrakorDevelopmentBuild true -veldrakorOutput Tools/UnityMcp/out/build-android.json -logFile Logs/build-android.log
+```
+
+## MCP Server
+
+Install and build:
+
+```powershell
+cd Tools/UnityMcp
+npm install
+npm run build
+```
+
+Start manually:
+
+```powershell
+npm run start
+```
+
+MCP client configuration example:
+
+```json
+{
+  "mcpServers": {
+    "veldrakor-unity": {
+      "command": "node",
+      "args": [
+        "C:\\Users\\User\\.codex\\.chatgpt-projects\\g-p-69f1c044e2d481918bfb3ced866af2b4\\veldrakor-unity\\Tools\\UnityMcp\\dist\\index.js"
+      ],
+      "env": {
+        "UNITY_EDITOR_PATH": "C:\\Program Files\\Unity\\Hub\\Editor\\6000.3.18f1\\Editor\\Unity.exe"
+      }
+    }
+  }
+}
+```
+
+Exposed MCP tools:
+
+```text
+get_scene_hierarchy
+get_console_errors
+open_scene
+enter_play_mode
+run_tests
+capture_game_view
+build_android
+```
+
+The MCP server intentionally does not expose arbitrary shell execution, C# evaluation or unrestricted file writes.
+
+## Connection Check
+
+1. Open the project in Unity once so Unity imports packages and generates `Library/`.
+2. Run EditMode tests through Unity or CLI.
+3. Build the MCP server with `npm run build`.
+4. Connect the MCP client.
+5. Call `open_scene` with `Assets/_Project/Scenes/Main.unity`.
+6. Call `get_scene_hierarchy` and verify JSON output contains `Main Camera` and `Veldrakor Bootstrap`.
+7. Call `run_tests` with `EditMode`.
+
+## Current Status
+
+This is a minimal bootstrap, not a gameplay port.
+
+Included:
+
+- Unity project skeleton;
+- one main scene;
+- runtime bootstrap component;
+- one EditMode test;
+- controlled Unity Editor commands;
+- project-scoped MCP server.
+
+Not included yet:
+
+- imported gameplay from the React prototype;
+- real RPG/combat scene;
+- Android signing;
+- CI workflow;
+- remote GitHub repository creation.

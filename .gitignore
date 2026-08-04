@@ -1,0 +1,39 @@
+# Unity generated files
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+/MemoryCaptures/
+
+# Unity cache and local IDE files
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.user
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# MCP local files
+/Tools/UnityMcp/node_modules/
+/Tools/UnityMcp/dist/
+/Tools/UnityMcp/out/
+/Tools/UnityMcp/.env
+
+
+# Local ChatGPT mirror files copied by mistake
+/AGENTS.md
+/sources/
+/veldrakor-unity/

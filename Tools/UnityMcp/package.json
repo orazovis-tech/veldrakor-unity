@@ -1,0 +1,22 @@
+{
+  "name": "veldrakor-unity-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Project-scoped MCP server for controlled Veldrakor Unity Editor commands.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
+
