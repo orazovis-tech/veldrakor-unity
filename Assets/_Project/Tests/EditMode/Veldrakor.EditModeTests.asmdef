@@ -2,7 +2,8 @@
   "name": "Veldrakor.EditModeTests",
   "rootNamespace": "Veldrakor.Tests.EditMode",
   "references": [
-    "Veldrakor.Runtime"
+    "Veldrakor.Runtime",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [
     "Editor"
@@ -20,4 +21,3 @@
   "versionDefines": [],
   "noEngineReferences": false
 }
-

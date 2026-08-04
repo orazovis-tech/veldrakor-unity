@@ -1,7 +1,9 @@
 {
   "name": "Veldrakor.Runtime",
   "rootNamespace": "Veldrakor.Runtime",
-  "references": [],
+  "references": [
+    "UnityEngine.UI"
+  ],
   "includePlatforms": [],
   "excludePlatforms": [],
   "allowUnsafeCode": false,
@@ -12,4 +14,3 @@
   "versionDefines": [],
   "noEngineReferences": false
 }
-

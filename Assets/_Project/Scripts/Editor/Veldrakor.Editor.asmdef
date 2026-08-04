@@ -2,7 +2,8 @@
   "name": "Veldrakor.Editor",
   "rootNamespace": "Veldrakor.Editor",
   "references": [
-    "Veldrakor.Runtime"
+    "Veldrakor.Runtime",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [
     "Editor"
@@ -16,4 +17,3 @@
   "versionDefines": [],
   "noEngineReferences": false
 }
-
