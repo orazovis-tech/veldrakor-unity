@@ -73,14 +73,57 @@ Veldrakor/Open Main Scene
 Veldrakor/Enter Play Mode
 Veldrakor/Capture Game View
 Veldrakor/Build Android Development
-Veldrakor/Rebuild App Shell Scene
+Veldrakor/Rebuild Main Scene
 ```
 
-## App Shell v1
+## Architecture Boundary
 
-`Main.unity` contains the first Unity application shell. It is a thin navigation scaffold, not a gameplay port.
+`Main.unity` is structured around an application flow, not a one-file prototype.
 
-Included shell modes:
+Runtime folders:
+
+```text
+Assets/_Project/Scripts/Runtime/App/              App state and high-level flow modes
+Assets/_Project/Scripts/Runtime/Presentation/     Scene/UI presenters
+Assets/_Project/Scripts/Runtime/GameData/         Stable ids, values and localization keys
+Assets/_Project/Scripts/Runtime/Localization/     Runtime text lookup
+```
+
+Editor folders:
+
+```text
+Assets/_Project/Scripts/Editor/SceneComposition/  Main scene composition tools
+```
+
+Unity scene hierarchy target:
+
+```text
+_Application
+  Systems
+    EventSystem
+    AppFlow
+  Presentation
+    AppFlowPresenter
+    UI
+      MainCanvas
+        RootPanel
+          Navigation
+            CharacterModeButton
+            ZoneModeButton
+            CombatModeButton
+          Screens
+          TextContent
+            ScreenTitle
+            ScreenBody
+```
+
+The point is to keep Unity objects readable for humans and keep code split by responsibility from the first playable prototype onward.
+
+## App Flow v1
+
+`Main.unity` contains the first Unity application flow. It is a thin navigation scaffold, not a gameplay port.
+
+Included flow modes:
 
 ```text
 Character
@@ -91,27 +134,71 @@ Combat
 Runtime files:
 
 ```text
-Assets/_Project/Scripts/Runtime/AppShellMode.cs
-Assets/_Project/Scripts/Runtime/VeldrakorAppShellState.cs
-Assets/_Project/Scripts/Runtime/VeldrakorAppShellController.cs
+Assets/_Project/Scripts/Runtime/App/AppFlowMode.cs
+Assets/_Project/Scripts/Runtime/App/VeldrakorAppFlowState.cs
+Assets/_Project/Scripts/Runtime/Presentation/VeldrakorAppFlowPresenter.cs
 ```
 
 Scene generation entry point:
 
 ```text
-Assets/_Project/Scripts/Editor/VeldrakorAppShellSceneBuilder.cs
+Assets/_Project/Scripts/Editor/SceneComposition/VeldrakorMainSceneBuilder.cs
 ```
 
-Rebuild the shell scene from Unity:
+## Game Data v1
+
+The Unity port starts with a small runtime data layer. This is intentionally plain C# data, not a full content pipeline.
+Stable game data stores ids, numbers and localization keys. Player-facing text goes through the runtime localization registry.
+
+Runtime data files:
 
 ```text
-Veldrakor/Rebuild App Shell Scene
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorClassDefinition.cs
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorZoneDefinition.cs
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorEncounterDefinition.cs
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorGameData.cs
+```
+
+Included starter content:
+
+```text
+Classes: warrior, mage, rogue
+Zone: ashen-woods
+Encounter: ashen-wolf
+```
+
+This layer exists so the App Flow can display real project entities before combat, inventory, save/load or imported React data are ported.
+
+## Localization v1
+
+The default language is Russian. English is included from the start so new UI and data must avoid hardcoded player-facing text.
+
+Runtime localization files:
+
+```text
+Assets/_Project/Scripts/Runtime/Localization/VeldrakorLanguage.cs
+Assets/_Project/Scripts/Runtime/Localization/VeldrakorLocalization.cs
+```
+
+Supported languages:
+
+```text
+ru - default
+en
+```
+
+For this early stage, localization is a small in-code registry. Do not add Unity Localization package until there is a real authoring or import need.
+
+Rebuild the main scene from Unity:
+
+```text
+Veldrakor/Rebuild Main Scene
 ```
 
 Or from CLI:
 
 ```powershell
-& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorAppShellSceneBuilder.RebuildAppShellScene -logFile Logs/rebuild-app-shell.log
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorMainSceneBuilder.RebuildMainScene -logFile Logs/rebuild-main-scene.log
 ```
 
 ## CLI Equivalents
@@ -221,7 +308,7 @@ The MCP server intentionally does not expose arbitrary shell execution, C# evalu
 3. Build the MCP server with `npm run build`.
 4. Connect the MCP client.
 5. Call `open_scene` with `Assets/_Project/Scenes/Main.unity`.
-6. Call `get_scene_hierarchy` and verify JSON output contains `Main Camera`, `Veldrakor Bootstrap` and `Veldrakor App Shell`.
+6. Call `get_scene_hierarchy` and verify JSON output contains `Main Camera`, `Veldrakor Bootstrap` and `_Application`.
 7. Call `run_tests` with `EditMode`.
 
 ## Current Status
@@ -232,7 +319,7 @@ Included:
 
 - Unity project skeleton;
 - one main scene;
-- App Shell v1 with Character, Zone and Combat placeholders;
+- App Flow v1 with Character, Zone and Combat placeholders;
 - runtime bootstrap component;
 - EditMode smoke tests;
 - controlled Unity Editor commands;

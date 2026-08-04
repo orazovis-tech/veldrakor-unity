@@ -1,6 +1,6 @@
 namespace Veldrakor.Runtime
 {
-    public enum AppShellMode
+    public enum AppFlowMode
     {
         Character,
         Zone,
