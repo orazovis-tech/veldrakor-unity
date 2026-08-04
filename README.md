@@ -73,6 +73,45 @@ Veldrakor/Open Main Scene
 Veldrakor/Enter Play Mode
 Veldrakor/Capture Game View
 Veldrakor/Build Android Development
+Veldrakor/Rebuild App Shell Scene
+```
+
+## App Shell v1
+
+`Main.unity` contains the first Unity application shell. It is a thin navigation scaffold, not a gameplay port.
+
+Included shell modes:
+
+```text
+Character
+Zone
+Combat
+```
+
+Runtime files:
+
+```text
+Assets/_Project/Scripts/Runtime/AppShellMode.cs
+Assets/_Project/Scripts/Runtime/VeldrakorAppShellState.cs
+Assets/_Project/Scripts/Runtime/VeldrakorAppShellController.cs
+```
+
+Scene generation entry point:
+
+```text
+Assets/_Project/Scripts/Editor/VeldrakorAppShellSceneBuilder.cs
+```
+
+Rebuild the shell scene from Unity:
+
+```text
+Veldrakor/Rebuild App Shell Scene
+```
+
+Or from CLI:
+
+```powershell
+& $Unity -batchmode -quit -projectPath . -executeMethod Veldrakor.Editor.VeldrakorAppShellSceneBuilder.RebuildAppShellScene -logFile Logs/rebuild-app-shell.log
 ```
 
 ## CLI Equivalents
@@ -182,7 +221,7 @@ The MCP server intentionally does not expose arbitrary shell execution, C# evalu
 3. Build the MCP server with `npm run build`.
 4. Connect the MCP client.
 5. Call `open_scene` with `Assets/_Project/Scenes/Main.unity`.
-6. Call `get_scene_hierarchy` and verify JSON output contains `Main Camera` and `Veldrakor Bootstrap`.
+6. Call `get_scene_hierarchy` and verify JSON output contains `Main Camera`, `Veldrakor Bootstrap` and `Veldrakor App Shell`.
 7. Call `run_tests` with `EditMode`.
 
 ## Current Status
@@ -193,8 +232,9 @@ Included:
 
 - Unity project skeleton;
 - one main scene;
+- App Shell v1 with Character, Zone and Combat placeholders;
 - runtime bootstrap component;
-- one EditMode test;
+- EditMode smoke tests;
 - controlled Unity Editor commands;
 - project-scoped MCP server.
 
