@@ -34,7 +34,7 @@ namespace Veldrakor.Tests.EditMode
             controller.SetMode(AppShellMode.Combat);
 
             Assert.That(title.text, Does.Contain("Combat"));
-            Assert.That(body.text, Does.Contain("Combat foundation"));
+            Assert.That(body.text, Does.Contain("Ashen Wolf"));
 
             Object.DestroyImmediate(button.gameObject);
             Object.DestroyImmediate(body.gameObject);

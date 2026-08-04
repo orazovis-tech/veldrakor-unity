@@ -30,7 +30,7 @@ namespace Veldrakor.Editor
             var canvas = CreateCanvas(shellRoot.transform);
             var panel = CreatePanel(canvas.transform);
             var title = CreateText(panel.transform, "Title", "Veldrakor - Character", 30, TextAnchor.MiddleLeft);
-            var body = CreateText(panel.transform, "Body", "Character foundation: class, level and equipment summary will live here.", 18, TextAnchor.UpperLeft);
+            var body = CreateText(panel.transform, "Body", "Starter classes: Warrior (Frontline), Mage (Caster), Rogue (Skirmisher).", 18, TextAnchor.UpperLeft);
 
             SetRect(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -44), new Vector2(1040, 54));
             SetRect(body.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0, -124), new Vector2(1040, 90));

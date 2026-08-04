@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using Veldrakor.Runtime.GameData;
 
 namespace Veldrakor.Runtime
 {
@@ -13,9 +15,9 @@ namespace Veldrakor.Runtime
 
         private static readonly Dictionary<AppShellMode, string> BodyByMode = new()
         {
-            { AppShellMode.Character, "Character foundation: class, level and equipment summary will live here." },
-            { AppShellMode.Zone, "Zone foundation: selected area, enemies and next goal will live here." },
-            { AppShellMode.Combat, "Combat foundation: encounter state and player actions will live here." }
+            { AppShellMode.Character, BuildCharacterSummary() },
+            { AppShellMode.Zone, BuildZoneSummary() },
+            { AppShellMode.Combat, BuildCombatSummary() }
         };
 
         public VeldrakorAppShellState State => state;
@@ -93,6 +95,24 @@ namespace Veldrakor.Runtime
                 colors.highlightedColor = new Color(0.52f, 0.58f, 0.68f, 1f);
                 modeButtons[index].colors = colors;
             }
+        }
+
+        private static string BuildCharacterSummary()
+        {
+            var classes = string.Join(", ", VeldrakorGameData.Classes.Select(definition => $"{definition.DisplayName} ({definition.Role})"));
+            return $"Starter classes: {classes}.";
+        }
+
+        private static string BuildZoneSummary()
+        {
+            var zone = VeldrakorGameData.StarterZone;
+            return $"{zone.DisplayName}, level {zone.RecommendedLevel}: {zone.Summary}";
+        }
+
+        private static string BuildCombatSummary()
+        {
+            var encounter = VeldrakorGameData.StarterEncounter;
+            return $"{encounter.DisplayName}: {encounter.EnemyName}, level {encounter.EnemyLevel}. {encounter.Summary}";
         }
     }
 }

@@ -102,6 +102,29 @@ Scene generation entry point:
 Assets/_Project/Scripts/Editor/VeldrakorAppShellSceneBuilder.cs
 ```
 
+## Game Data v1
+
+The Unity port starts with a small runtime data layer. This is intentionally plain C# data, not a full content pipeline.
+
+Runtime data files:
+
+```text
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorClassDefinition.cs
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorZoneDefinition.cs
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorEncounterDefinition.cs
+Assets/_Project/Scripts/Runtime/GameData/VeldrakorGameData.cs
+```
+
+Included starter content:
+
+```text
+Classes: Warrior, Mage, Rogue
+Zone: Ashen Woods
+Encounter: First Hunt / Ashen Wolf
+```
+
+This layer exists so the App Shell can display real project entities before combat, inventory, save/load or imported React data are ported.
+
 Rebuild the shell scene from Unity:
 
 ```text
