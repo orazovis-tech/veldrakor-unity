@@ -17,6 +17,9 @@ namespace Veldrakor.Runtime.Localization
                     { "app.title.combat", "Велдракор - Бой" },
                     { "app.character.prefix", "Стартовые классы" },
                     { "app.zone.level", "уровень" },
+                    { "navigation.character", "Персонаж" },
+                    { "navigation.zone", "Зона" },
+                    { "navigation.combat", "Бой" },
                     { "class.warrior.name", "Воин" },
                     { "class.warrior.role", "Передняя линия" },
                     { "class.warrior.summary", "Живучий боец ближнего боя, построенный вокруг давления и выживания." },
@@ -42,6 +45,9 @@ namespace Veldrakor.Runtime.Localization
                     { "app.title.combat", "Veldrakor - Combat" },
                     { "app.character.prefix", "Starter classes" },
                     { "app.zone.level", "level" },
+                    { "navigation.character", "Character" },
+                    { "navigation.zone", "Zone" },
+                    { "navigation.combat", "Combat" },
                     { "class.warrior.name", "Warrior" },
                     { "class.warrior.role", "Frontline" },
                     { "class.warrior.summary", "Durable melee fighter built around pressure and survival." },
@@ -75,4 +81,3 @@ namespace Veldrakor.Runtime.Localization
         }
     }
 }
-

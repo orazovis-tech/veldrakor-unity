@@ -7,20 +7,20 @@ using Veldrakor.Runtime.Localization;
 
 namespace Veldrakor.Runtime
 {
-    public sealed class VeldrakorAppShellController : MonoBehaviour
+    public sealed class VeldrakorAppFlowPresenter : MonoBehaviour
     {
-        [SerializeField] private VeldrakorAppShellState state;
+        [SerializeField] private VeldrakorAppFlowState state;
         [SerializeField] private Text titleText;
         [SerializeField] private Text bodyText;
         [SerializeField] private List<Button> modeButtons = new();
 
-        public VeldrakorAppShellState State => state;
+        public VeldrakorAppFlowState State => state;
 
         private void Awake()
         {
             if (state == null)
             {
-                state = GetComponent<VeldrakorAppShellState>();
+                state = GetComponent<VeldrakorAppFlowState>();
             }
 
             if (state != null)
@@ -40,40 +40,40 @@ namespace Veldrakor.Runtime
 
         public void ShowCharacter()
         {
-            SetMode(AppShellMode.Character);
+            SetMode(AppFlowMode.Character);
         }
 
         public void ShowZone()
         {
-            SetMode(AppShellMode.Zone);
+            SetMode(AppFlowMode.Zone);
         }
 
         public void ShowCombat()
         {
-            SetMode(AppShellMode.Combat);
+            SetMode(AppFlowMode.Combat);
         }
 
-        public void SetMode(AppShellMode mode)
+        public void SetMode(AppFlowMode mode)
         {
             state?.SetMode(mode);
             Render(mode);
         }
 
-        public void Configure(VeldrakorAppShellState shellState, Text title, Text body, IReadOnlyList<Button> buttons)
+        public void Configure(VeldrakorAppFlowState appFlowState, Text title, Text body, IReadOnlyList<Button> buttons)
         {
-            state = shellState;
+            state = appFlowState;
             titleText = title;
             bodyText = body;
             modeButtons = new List<Button>(buttons);
-            Render(state != null ? state.CurrentMode : AppShellMode.Character);
+            Render(state != null ? state.CurrentMode : AppFlowMode.Character);
         }
 
-        public void Render(AppShellMode mode)
+        public void Render(AppFlowMode mode)
         {
             Render(mode, VeldrakorLocalization.DefaultLanguage);
         }
 
-        public void Render(AppShellMode mode, VeldrakorLanguage language)
+        public void Render(AppFlowMode mode, VeldrakorLanguage language)
         {
             if (titleText != null)
             {
@@ -96,24 +96,24 @@ namespace Veldrakor.Runtime
             }
         }
 
-        private static string BuildBody(AppShellMode mode, VeldrakorLanguage language)
+        private static string BuildBody(AppFlowMode mode, VeldrakorLanguage language)
         {
             return mode switch
             {
-                AppShellMode.Character => BuildCharacterSummary(language),
-                AppShellMode.Zone => BuildZoneSummary(language),
-                AppShellMode.Combat => BuildCombatSummary(language),
+                AppFlowMode.Character => BuildCharacterSummary(language),
+                AppFlowMode.Zone => BuildZoneSummary(language),
+                AppFlowMode.Combat => BuildCombatSummary(language),
                 _ => string.Empty
             };
         }
 
-        private static string GetTitleKey(AppShellMode mode)
+        private static string GetTitleKey(AppFlowMode mode)
         {
             return mode switch
             {
-                AppShellMode.Character => "app.title.character",
-                AppShellMode.Zone => "app.title.zone",
-                AppShellMode.Combat => "app.title.combat",
+                AppFlowMode.Character => "app.title.character",
+                AppFlowMode.Zone => "app.title.zone",
+                AppFlowMode.Combat => "app.title.combat",
                 _ => "app.title.character"
             };
         }
